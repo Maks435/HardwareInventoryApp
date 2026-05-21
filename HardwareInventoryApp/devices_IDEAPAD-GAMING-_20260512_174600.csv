@@ -1,0 +1,190 @@
+﻿DeviceInstanceId;Name;ClassName;Manufacturer;Status;Description
+SWD\MMDEVAPI\{0.0.0.00000000}.{73EA3386-6198-4D3F-AFAF-8988C494F639};LS24AG30x (NVIDIA High Definition Audio);AudioEndpoint;Microsoft;OK;Кінцева точка аудіофайлу
+SWD\MMDEVAPI\{0.0.1.00000000}.{04BD4ABC-2E1E-4888-B2C3-3D72B0E30007};Microphone Array (Realtek(R) Audio);AudioEndpoint;Microsoft;OK;Кінцева точка аудіофайлу
+SWD\MMDEVAPI\{0.0.0.00000000}.{B5498165-650F-490B-BE6D-8B86D7B070DE};Speakers (Realtek(R) Audio);AudioEndpoint;Microsoft;OK;Кінцева точка аудіофайлу
+ACPI\ACPI0003\2&DABA3FF&0;Microsoft AC Adapter;Battery;Microsoft;OK;Microsoft AC Adapter
+ACPI\PNP0C0A\1;Microsoft Surface ACPI-Compliant Control Method Battery;Battery;Surface;OK;Microsoft Surface ACPI-Compliant Control Method Battery
+USB\VID_0BDA&PID_C123\00E04C000001;Realtek Bluetooth Adapter;Bluetooth;Realtek Semiconductor Corp.;OK;Realtek Bluetooth Adapter
+USB\VID_13D3&PID_56FF&MI_00\7&38FAA96F&0&0000;Integrated Camera;Camera;Sonix;OK;Integrated Camera
+ROOT\ACPI_HAL\0000;ACPI x64-based PC;Computer;(Standard computers);OK;ACPI x64-based PC
+SWD\COMPUTER\MFG_LENOVO&FAM_IDEAPAD_GAMING_3_15ARH05&PROD_82EY&SKU_LENOVO_MT_82EY_BU_IDEA_FM_IDEAPAD_G;LENOVO 82EY;Computer;Microsoft;OK;Computer Device
+USBSTOR\DISK&VEN_GENERIC&PROD_STORAGE_DEVICE&REV_1404\9&197EA6E9&0;Generic STORAGE DEVICE USB Device;DiskDrive;(Standard disk drives);OK;Disk drive
+SCSI\DISK&VEN_NVME&PROD_INTEL_SSDPEKNW51\5&6BEC05&0&000000;INTEL SSDPEKNW512G8L;DiskDrive;(Standard disk drives);OK;Disk drive
+PCI\VEN_1002&DEV_1636&SUBSYS_3A4517AA&REV_C7\4&20C24D55&0&0041;AMD Radeon(TM) Graphics;Display;Advanced Micro Devices, Inc.;OK;AMD Radeon(TM) Graphics
+PCI\VEN_10DE&DEV_1F99&SUBSYS_3A4517AA&REV_A1\4&2A40740B&0&0009;NVIDIA GeForce GTX 1650;Display;NVIDIA;OK;NVIDIA GeForce GTX 1650
+UEFI\RES_{BE248459-CAF2-4B09-AF02-69B6A49974C1}\0;Системна мікропрограма;Firmware;Microsoft;OK;Системна мікропрограма
+UEFI\RES_{FB5B18D7-6AD3-4597-84DD-D84754BF82AD}\0;Synaptics Touchpad Firmware;Firmware;Synaptics;OK;Synaptics Touchpad Firmware
+PCI\VEN_1022&DEV_7901&SUBSYS_382F17AA&REV_81\4&E089CB0&0&0042;AMD SATA Controller;HDC;AMD;OK;AMD SATA Controller
+PCI\VEN_1022&DEV_7901&SUBSYS_382F17AA&REV_81\4&E089CB0&0&0142;AMD SATA Controller;HDC;AMD;OK;AMD SATA Controller
+HID\VID_1EA7&PID_0002&MI_01&COL05\8&257EB159&0&0004;HID-compliant consumer control device;HIDClass;Microsoft;OK;HID-compliant consumer control device
+HID\VID_046D&PID_C09D&MI_01&COL02\8&32D4C984&0&0001;HID-compliant consumer control device;HIDClass;Microsoft;OK;HID-compliant consumer control device
+HID\HID_DEVICE_SYSTEM_VHF\8&1E84DDD5&0&0000;HID-compliant device;HIDClass;(Standard system devices);OK;HID-compliant device
+HID\VID_1EA7&PID_0002&MI_01&COL06\8&257EB159&0&0005;HID-compliant system controller;HIDClass;(Standard system devices);OK;HID-compliant system controller
+HID\VID_046D&PID_C09D&MI_01&COL03\8&32D4C984&0&0002;HID-compliant system controller;HIDClass;(Standard system devices);OK;HID-compliant system controller
+HID\MSFT0001&COL02\4&3B114B9D&3&0001;HID-compliant touch pad;HIDClass;(Standard system devices);OK;HID-compliant touch pad
+HID\MSFT0001&COL04\4&3B114B9D&3&0003;HID-compliant vendor-defined device;HIDClass;(Standard system devices);OK;HID-compliant vendor-defined device
+HID\VID_1EA7&PID_0002&MI_01&COL01\8&257EB159&0&0000;HID-compliant vendor-defined device;HIDClass;(Standard system devices);OK;HID-compliant vendor-defined device
+HID\VID_1EA7&PID_0002&MI_01&COL07\8&257EB159&0&0006;HID-compliant vendor-defined device;HIDClass;(Standard system devices);OK;HID-compliant vendor-defined device
+HID\VID_046D&PID_C09D&MI_01&COL04\8&32D4C984&0&0003;HID-compliant vendor-defined device;HIDClass;(Standard system devices);OK;HID-compliant vendor-defined device
+HID\VID_046D&PID_C09D&MI_01&COL05\8&32D4C984&0&0004;HID-compliant vendor-defined device;HIDClass;(Standard system devices);OK;HID-compliant vendor-defined device
+ACPI\MSFT0001\3&31FF937C&0;I2C HID Device;HIDClass;Microsoft;OK;I2C HID Device
+LGHUBDEVICE\VID_046D&PID_C232\1&2D12BED1&0&01;Logitech G HUB Virtual Keyboard;HIDClass;(Standard system devices);OK;Logitech G HUB Virtual Keyboard
+HID\MSFT0001&COL03\4&3B114B9D&3&0002;Microsoft Input Configuration Device;HIDClass;Microsoft;OK;Microsoft Input Configuration Device
+USB\VID_046D&PID_C09D&MI_00\7&3131467F&0&0000;USB Input Device;HIDClass;(Standard system devices);OK;USB Input Device
+USB\VID_1EA7&PID_0002&MI_00\7&3691739E&0&0000;USB Input Device;HIDClass;(Standard system devices);OK;USB Input Device
+USB\VID_046D&PID_C09D&MI_01\7&3131467F&0&0001;USB Input Device;HIDClass;(Standard system devices);OK;USB Input Device
+USB\VID_1EA7&PID_0002&MI_01\7&3691739E&0&0001;USB Input Device;HIDClass;(Standard system devices);OK;USB Input Device
+VHF\HID_DEVICE_SYSTEM_VHF\7&3131467F&0&2065367E5057_SLOT00;Virtual HID Framework (VHF) HID device;HIDClass;Microsoft;OK;Virtual HID Framework (VHF) HID device
+HID\VID_046D&PID_C09D&MI_01&COL01\8&32D4C984&0&0000;HID Keyboard Device;Keyboard;(Standard keyboards);OK;HID Keyboard Device
+HID\VID_1EA7&PID_0002&MI_00\8&DBB2514&0&0000;HID Keyboard Device;Keyboard;(Standard keyboards);OK;HID Keyboard Device
+HID\VID_1EA7&PID_0002&MI_01&COL03\8&257EB159&0&0002;HID Keyboard Device;Keyboard;(Standard keyboards);OK;HID Keyboard Device
+HID\VID_046D&PID_C232\2&300BB0A1&0&0000;HID Keyboard Device;Keyboard;(Standard keyboards);OK;HID Keyboard Device
+HID\VID_1EA7&PID_0002&MI_01&COL04\8&257EB159&0&0003;HID Keyboard Device;Keyboard;(Standard keyboards);OK;HID Keyboard Device
+ACPI\FUJ7401\4&1BFD6A48&0;Standard PS/2 Keyboard;Keyboard;(Standard keyboards);OK;Standard PS/2 Keyboard
+SW\{96E080C7-143C-11D1-B40F-00A0C9223196}\{3C0D501A-140B-11D1-B40F-00A0C9223196};Microsoft Streaming Service Proxy;MEDIA;Microsoft;OK;Microsoft Streaming Service Proxy
+HDAUDIO\FUNC_01&VEN_10DE&DEV_0094&SUBSYS_10DE10FA&REV_1001\5&3CBDA17&0&0001;NVIDIA High Definition Audio;MEDIA;NVIDIA;OK;NVIDIA High Definition Audio
+HDAUDIO\FUNC_01&VEN_10EC&DEV_0257&SUBSYS_17AA3887&REV_1000\5&6F105C0&0&0001;Realtek(R) Audio;MEDIA;Realtek;OK;Realtek High Definition Audio
+DISPLAY\SAM7178\5&AC6B3F4&0&UID4352;Generic Monitor (LS24AG30x);Monitor;(Standard monitor types);OK;Generic PnP Monitor
+DISPLAY\CMN15E7\5&4855C46&0&UID256;Integrated Monitor;Monitor;(Standard monitor types);OK;Generic PnP Monitor
+HID\VID_046D&PID_C09D&MI_00\8&321E64AC&0&0000;HID-compliant mouse;Mouse;Microsoft;OK;HID-compliant mouse
+HID\MSFT0001&COL01\4&3B114B9D&3&0000;HID-compliant mouse;Mouse;Microsoft;OK;HID-compliant mouse
+HID\VID_1EA7&PID_0002&MI_01&COL02\8&257EB159&0&0001;HID-compliant mouse;Mouse;Microsoft;OK;HID-compliant mouse
+ROOT\KDNIC\0000;Microsoft Kernel Debug Network Adapter;Net;Microsoft;OK;Microsoft Kernel Debug Network Adapter
+{5D624F94-8850-40C3-A3FA-A4FD2080BAF3}\VWIFIMP_WFD\5&53C3A58&1&11;Microsoft Wi-Fi Direct Virtual Adapter #3;Net;Microsoft;OK;Microsoft Wi-Fi Direct Virtual Adapter
+{5D624F94-8850-40C3-A3FA-A4FD2080BAF3}\VWIFIMP_WFD\5&53C3A58&1&12;Microsoft Wi-Fi Direct Virtual Adapter #4;Net;Microsoft;OK;Microsoft Wi-Fi Direct Virtual Adapter
+PCI\VEN_10EC&DEV_C822&SUBSYS_C12317AA&REV_00\00E04CFFFEC8220100;Realtek 8822CE Wireless LAN 802.11ac PCI-E NIC;Net;Realtek Semiconductor Corp.;OK;Realtek 8822CE Wireless LAN 802.11ac PCI-E NIC
+PCI\VEN_10EC&DEV_8168&SUBSYS_38F717AA&REV_10\01000000684CE00000;Realtek PCIe GbE Family Controller;Net;Realtek;OK;Realtek PCIe GbE Family Controller
+USB\VID_1A86&PID_5397\5C5310648C35;USB2.0 Ethernet Adapter;Net;wch.cn;OK;USB2.0 Ethernet Adapter
+ROOT\NET\0000;VirtualBox Host-Only Ethernet Adapter;Net;Oracle Corporation;OK;VirtualBox Host-Only Ethernet Adapter
+SWD\MSRRAS\MS_AGILEVPNMINIPORT;WAN Miniport (IKEv2);Net;Microsoft;OK;WAN Miniport (IKEv2)
+SWD\MSRRAS\MS_NDISWANIP;WAN Miniport (IP);Net;Microsoft;OK;WAN Miniport (IP)
+SWD\MSRRAS\MS_NDISWANIPV6;WAN Miniport (IPv6);Net;Microsoft;OK;WAN Miniport (IPv6)
+SWD\MSRRAS\MS_L2TPMINIPORT;WAN Miniport (L2TP);Net;Microsoft;OK;WAN Miniport (L2TP)
+SWD\MSRRAS\MS_NDISWANBH;WAN Miniport (Network Monitor);Net;Microsoft;OK;WAN Miniport (Network Monitor)
+SWD\MSRRAS\MS_PPPOEMINIPORT;WAN Miniport (PPPOE);Net;Microsoft;OK;WAN Miniport (PPPOE)
+SWD\MSRRAS\MS_PPTPMINIPORT;WAN Miniport (PPTP);Net;Microsoft;OK;WAN Miniport (PPTP)
+SWD\MSRRAS\MS_SSTPMINIPORT;WAN Miniport (SSTP);Net;Microsoft;OK;WAN Miniport (SSTP)
+ROOT\NET\0002;Windscribe VPN;Net;Windscribe.com;OK;Windscribe VPN
+ROOT\NET\0003;Windscribe Windtun420;Net;Windscribe Limited;OK;Windscribe Windtun420
+SWD\PRINTENUM\PRINTQUEUES;Коренева черга друку;PrintQueue;Microsoft;OK;Локальна черга друку
+SWD\PRINTENUM\{E94C01FF-85F7-4521-9EC3-9A1937AC22FA};Отправить в OneNote 16;PrintQueue;Microsoft;OK;Локальна черга друку
+SWD\PRINTENUM\{89A36B16-91B4-4585-82E3-4FC71CA2F2D2};Fax;PrintQueue;Microsoft;OK;Локальна черга друку
+SWD\PRINTENUM\{43DE5B39-4BFA-4648-A1C6-88DB5E919345};Microsoft Print to PDF;PrintQueue;Microsoft;OK;Локальна черга друку
+SWD\PRINTENUM\{B52F2347-8A2C-4AF1-9F35-02BFBC895877};Microsoft XPS Document Writer;PrintQueue;Microsoft;OK;Локальна черга друку
+ACPI\AUTHENTICAMD_-_AMD64_FAMILY_23_MODEL_96_-_AMD_RYZEN_5_4600H_WITH_RADEON_GRAPHICS_________\0;AMD Ryzen 5 4600H with Radeon Graphics;Processor;Advanced Micro Devices;OK;AMD Processor
+ACPI\AUTHENTICAMD_-_AMD64_FAMILY_23_MODEL_96_-_AMD_RYZEN_5_4600H_WITH_RADEON_GRAPHICS_________\1;AMD Ryzen 5 4600H with Radeon Graphics;Processor;Advanced Micro Devices;OK;AMD Processor
+ACPI\AUTHENTICAMD_-_AMD64_FAMILY_23_MODEL_96_-_AMD_RYZEN_5_4600H_WITH_RADEON_GRAPHICS_________\2;AMD Ryzen 5 4600H with Radeon Graphics;Processor;Advanced Micro Devices;OK;AMD Processor
+ACPI\AUTHENTICAMD_-_AMD64_FAMILY_23_MODEL_96_-_AMD_RYZEN_5_4600H_WITH_RADEON_GRAPHICS_________\3;AMD Ryzen 5 4600H with Radeon Graphics;Processor;Advanced Micro Devices;OK;AMD Processor
+ACPI\AUTHENTICAMD_-_AMD64_FAMILY_23_MODEL_96_-_AMD_RYZEN_5_4600H_WITH_RADEON_GRAPHICS_________\4;AMD Ryzen 5 4600H with Radeon Graphics;Processor;Advanced Micro Devices;OK;AMD Processor
+ACPI\AUTHENTICAMD_-_AMD64_FAMILY_23_MODEL_96_-_AMD_RYZEN_5_4600H_WITH_RADEON_GRAPHICS_________\5;AMD Ryzen 5 4600H with Radeon Graphics;Processor;Advanced Micro Devices;OK;AMD Processor
+ACPI\AUTHENTICAMD_-_AMD64_FAMILY_23_MODEL_96_-_AMD_RYZEN_5_4600H_WITH_RADEON_GRAPHICS_________\6;AMD Ryzen 5 4600H with Radeon Graphics;Processor;Advanced Micro Devices;OK;AMD Processor
+ACPI\AUTHENTICAMD_-_AMD64_FAMILY_23_MODEL_96_-_AMD_RYZEN_5_4600H_WITH_RADEON_GRAPHICS_________\7;AMD Ryzen 5 4600H with Radeon Graphics;Processor;Advanced Micro Devices;OK;AMD Processor
+ACPI\AUTHENTICAMD_-_AMD64_FAMILY_23_MODEL_96_-_AMD_RYZEN_5_4600H_WITH_RADEON_GRAPHICS_________\8;AMD Ryzen 5 4600H with Radeon Graphics;Processor;Advanced Micro Devices;OK;AMD Processor
+ACPI\AUTHENTICAMD_-_AMD64_FAMILY_23_MODEL_96_-_AMD_RYZEN_5_4600H_WITH_RADEON_GRAPHICS_________\9;AMD Ryzen 5 4600H with Radeon Graphics;Processor;Advanced Micro Devices;OK;AMD Processor
+ACPI\AUTHENTICAMD_-_AMD64_FAMILY_23_MODEL_96_-_AMD_RYZEN_5_4600H_WITH_RADEON_GRAPHICS_________\A;AMD Ryzen 5 4600H with Radeon Graphics;Processor;Advanced Micro Devices;OK;AMD Processor
+ACPI\AUTHENTICAMD_-_AMD64_FAMILY_23_MODEL_96_-_AMD_RYZEN_5_4600H_WITH_RADEON_GRAPHICS_________\B;AMD Ryzen 5 4600H with Radeon Graphics;Processor;Advanced Micro Devices;OK;AMD Processor
+ROOT\SPACEPORT\0000;Microsoft Storage Spaces Controller;SCSIAdapter;Microsoft;OK;Microsoft Storage Spaces Controller
+PCI\VEN_8086&DEV_F1A8&SUBSYS_390D8086&REV_03\4&33D17C09&0&000A;Standard NVM Express Controller;SCSIAdapter;Standard NVM Express Controller;OK;Standard NVM Express Controller
+SWD\XVDDENUM\XVDDROOTDEVICE_INSTANCE;Xvdd SCSI Miniport;SCSIAdapter;Xbox;OK;Xvdd SCSI Miniport
+PCI\VEN_1022&DEV_15DF&SUBSYS_380D17AA&REV_00\4&20C24D55&0&0241;AMD PSP 10.0 Device;SecurityDevices;Advanced Micro Devices Inc.;OK;AMD PSP 10.0 Device
+ACPI\MSFT0101\2&DABA3FF&0;Trusted Platform Module 2.0;SecurityDevices;(Standard);OK;Trusted Platform Module 2.0
+SWD\DRIVERENUM\{2C0454A3-AB52-4F33-8FD1-21140301103B}#DOLBYAPO_DAX3HSA_DOLBYAUDIO&6&3B178BF3&0;DolbyAPO Software Device (HSA);SoftwareComponent;Dolby;OK;DolbyAPO Software Device (HSA)
+SWD\DRIVERENUM\{2C0454A3-AB52-4F33-8FD1-21140301103B}#DOLBYAPO_DAX3APOSVC&6&3B178BF3&0;DolbyAPO SWC Device;SoftwareComponent;Dolby;OK;DolbyAPO SWC Device
+SWD\DRIVERENUM\{86F65302-34A5-441C-8E16-C05C2D9E6151}#FMAPO&6&3B178BF3&0;Fortemedia SAMSoft Effects Component;SoftwareComponent;Fortemedia;OK;Fortemedia Audio Effects Component
+SWD\DRIVERENUM\AMDWIN&5&4855C46&0;Generic software component;SoftwareComponent;Microsoft;OK;Generic software component
+SWD\DRIVERENUM\AMDOCL&5&4855C46&0;Generic software component;SoftwareComponent;Microsoft;OK;Generic software component
+SWD\DRIVERENUM\{C3A63EDD-2D27-4B66-B155-5E94B43D926A}#REALTEKAPO&6&3B178BF3&0;Realtek Audio Effects Component;SoftwareComponent;Realtek;OK;Realtek Audio Effects Component
+SWD\DRIVERENUM\{C3A63EDD-2D27-4B66-B155-5E94B43D926A}#REALTEKSRV&6&3B178BF3&0;Realtek Audio Universal Service;SoftwareComponent;Realtek;OK;Realtek Audio Universal Service
+SWD\DRIVERENUM\{C3A63EDD-2D27-4B66-B155-5E94B43D926A}#REALTEKHSA&6&3B178BF3&0;Realtek Hardware Support Application;SoftwareComponent;Realtek;OK;Realtek Hardware Support Application
+SWD\RADIO\BLUETOOTH_900F0C8810E4;Bluetooth;SoftwareDevice;Microsoft;OK;Універсальний програмний пристрій
+SWD\MSDAS\{CE958E9A-424F-4C88-86F4-11314821E75A};Microsoft Device Association Root Enumerator;SoftwareDevice;Microsoft;OK;Універсальний програмний пристрій
+SWD\MMDEVAPI\MICROSOFTGSWAVETABLESYNTH;Microsoft GS Wavetable Synth;SoftwareDevice;Microsoft;OK;Універсальний програмний пристрій
+SWD\RADIO\{3DB5895D-CC28-44B3-AD3D-6F01A782B8D2};Microsoft Radio Device Enumeration Bus;SoftwareDevice;Microsoft;OK;Універсальний програмний пристрій
+SWD\MSRRAS\{5E259276-BC7E-40E3-B93B-8F89B5F3ABC0};Microsoft RRAS Root Enumerator;SoftwareDevice;Microsoft;OK;Універсальний програмний пристрій
+SWD\RADIO\{E24F7F98-94DA-403D-A7CE-80C34B97329F};Wi-Fi;SoftwareDevice;Microsoft;OK;Універсальний програмний пристрій
+SWD\VCAMDEVAPI\0276546180DC41CFEBF733DCF9C79D16037A190D35C371645F1C07FC49AE5E20;Windows Virtual Camera Device;SoftwareDevice;Microsoft;OK;Універсальний програмний пристрій
+ACPI\FIXEDBUTTON\2&DABA3FF&0;ACPI Fixed Feature Button;System;(Standard system devices);OK;ACPI Fixed Feature Button
+ACPI\PNP0C0D\2&DABA3FF&0;ACPI Lid;System;(Standard system devices);OK;ACPI Lid
+ACPI\PNP0C0C\2&DABA3FF&0;ACPI Power Button;System;(Standard system devices);OK;ACPI Power Button
+ACPI\ACPI0010\1;ACPI Processor Container Device;System;(Standard system devices);OK;ACPI Processor Container Device
+PCI\VEN_1022&DEV_15E2&SUBSYS_380F17AA&REV_01\4&20C24D55&0&0541;AMD Audio CoProcessor;System;AMD;OK;AMD Audio CoProcessor
+ACPI\AMDI0030\0;AMD GPIO Controller;System;Advanced Micro Devices, Inc;OK;AMD GPIO Controller
+ACPI\AMDI0010\3;AMD I2C Controller;System;Advanced Micro Devices, Inc.;OK;AMD I2C Controller
+PCI\VEN_1022&DEV_1449&SUBSYS_00000000&REV_00\3&2411E6FE&0&C1;AMD IOMMU Device;System;AMD;OK;AMD IOMMU Device
+PCI\VEN_1022&DEV_790B&SUBSYS_383417AA&REV_51\3&2411E6FE&0&A0;AMD SMBUS;System;Advanced Micro Devices, Inc;Available;AMD SMBUS
+ROOT\CAD\0000;Charge Arbitration Driver;System;(Standard system devices);OK;Charge Arbitration Driver
+ROOT\COMPOSITEBUS\0000;Composite Bus Enumerator;System;Microsoft;OK;Composite Bus Enumerator
+ACPI\PNP0200\4&1BFD6A48&0;Direct memory access controller;System;(Standard system devices);Available;Direct memory access controller
+PCI\VEN_10DE&DEV_10FA&SUBSYS_10FA10DE&REV_A1\4&2A40740B&0&0109;High Definition Audio Controller;System;Microsoft;OK;High Definition Audio Controller
+PCI\VEN_1022&DEV_15E3&SUBSYS_382517AA&REV_00\4&20C24D55&0&0641;High Definition Audio Controller;System;Microsoft;OK;High Definition Audio Controller
+ACPI\PNP0103\3&2411E6FE&0;High precision event timer;System;(Standard system devices);Available;High precision event timer
+ACPI\VPC2004\0;Lenovo ACPI-Compliant Virtual Power Controller;System;Lenovo;OK;Lenovo ACPI-Compliant Virtual Power Controller
+ROOT\SYSTEM\0003;Logitech G HUB Virtual Bus Enumerator;System;(Standard system devices);OK;Logitech G HUB Virtual Bus Enumerator
+ACPI\PNP0C09\1;Microsoft ACPI-Compliant Embedded Controller;System;(Standard system devices);OK;Microsoft ACPI-Compliant Embedded Controller
+ACPI_HAL\PNP0C08\0;Microsoft ACPI-Compliant System;System;Microsoft;OK;Microsoft ACPI-Compliant System
+ROOT\BASICDISPLAY\0000;Microsoft Basic Display Driver;System;(Standard display types);OK;Microsoft Basic Display Driver
+ROOT\BASICRENDER\0000;Microsoft Basic Render Driver;System;Microsoft;OK;Microsoft Basic Render Driver
+ROOT\VID\0000;Microsoft Hyper-V Virtualization Infrastructure Driver;System;Microsoft;OK;Microsoft Hyper-V Virtualization Infrastructure Driver
+ROOT\MSSMBIOS\0000;Microsoft System Management BIOS Driver;System;(Standard system devices);OK;Microsoft System Management BIOS Driver
+ACPI_HAL\UEFI\0;Microsoft UEFI-Compliant System;System;Microsoft;OK;Microsoft UEFI-Compliant System
+ROOT\VDRVROOT\0000;Microsoft Virtual Drive Enumerator;System;Microsoft;OK;Microsoft Virtual Drive Enumerator
+ACPI\PNP0C14\4;Microsoft Windows Management Interface for ACPI;System;Microsoft;OK;Microsoft Windows Management Interface for ACPI
+ACPI\PNP0C14\LSK20;Microsoft Windows Management Interface for ACPI;System;Microsoft;OK;Microsoft Windows Management Interface for ACPI
+ACPI\PNP0C14\LSK;Microsoft Windows Management Interface for ACPI;System;Microsoft;OK;Microsoft Windows Management Interface for ACPI
+ACPI\PNP0C14\GMZN;Microsoft Windows Management Interface for ACPI;System;Microsoft;OK;Microsoft Windows Management Interface for ACPI
+ACPI\PNP0C02\1;Motherboard resources;System;(Standard system devices);Available;Motherboard resources
+ACPI\PNP0C02\90;Motherboard resources;System;(Standard system devices);Available;Motherboard resources
+ACPI\PNP0C02\3&2411E6FE&0;Motherboard resources;System;(Standard system devices);Available;Motherboard resources
+ROOT\NDISVIRTUALBUS\0000;NDIS Virtual Network Adapter Enumerator;System;Microsoft;OK;NDIS Virtual Network Adapter Enumerator
+ROOT\SYSTEM\0001;Nefarius Virtual Gamepad Emulation Bus;System;Nefarius Software Solutions e.U.;OK;Nefarius Virtual Gamepad Emulation Bus
+ACPI\PNP0C04\4&1BFD6A48&0;Numeric data processor;System;(Standard system devices);Available;Numeric data processor
+ACPI\PNP0A08\1;PCI Express Root Complex;System;(Standard system devices);OK;PCI Express Root Complex
+PCI\VEN_1022&DEV_1633&SUBSYS_384317AA&REV_00\3&2411E6FE&0&09;PCI Express Root Port;System;(Standard system devices);OK;PCI Express Root Port
+PCI\VEN_1022&DEV_1635&SUBSYS_16351022&REV_00\3&2411E6FE&0&41;PCI Express Root Port;System;(Standard system devices);OK;PCI Express Root Port
+PCI\VEN_1022&DEV_1635&SUBSYS_16351022&REV_00\3&2411E6FE&0&42;PCI Express Root Port;System;(Standard system devices);OK;PCI Express Root Port
+PCI\VEN_1022&DEV_1634&SUBSYS_384317AA&REV_00\3&2411E6FE&0&0A;PCI Express Root Port;System;(Standard system devices);OK;PCI Express Root Port
+PCI\VEN_1022&DEV_1634&SUBSYS_384317AA&REV_00\3&2411E6FE&0&11;PCI Express Root Port;System;(Standard system devices);OK;PCI Express Root Port
+PCI\VEN_1022&DEV_1634&SUBSYS_384317AA&REV_00\3&2411E6FE&0&12;PCI Express Root Port;System;(Standard system devices);OK;PCI Express Root Port
+PCI\VEN_1022&DEV_144C&SUBSYS_00000000&REV_00\3&2411E6FE&0&C4;PCI standard host CPU bridge;System;(Standard system devices);OK;PCI standard host CPU bridge
+PCI\VEN_1022&DEV_1448&SUBSYS_00000000&REV_00\3&2411E6FE&0&C0;PCI standard host CPU bridge;System;(Standard system devices);OK;PCI standard host CPU bridge
+PCI\VEN_1022&DEV_144E&SUBSYS_00000000&REV_00\3&2411E6FE&0&C6;PCI standard host CPU bridge;System;(Standard system devices);OK;PCI standard host CPU bridge
+PCI\VEN_1022&DEV_1632&SUBSYS_00000000&REV_00\3&2411E6FE&0&08;PCI standard host CPU bridge;System;(Standard system devices);OK;PCI standard host CPU bridge
+PCI\VEN_1022&DEV_1632&SUBSYS_00000000&REV_00\3&2411E6FE&0&10;PCI standard host CPU bridge;System;(Standard system devices);OK;PCI standard host CPU bridge
+PCI\VEN_1022&DEV_1632&SUBSYS_00000000&REV_00\3&2411E6FE&0&40;PCI standard host CPU bridge;System;(Standard system devices);OK;PCI standard host CPU bridge
+PCI\VEN_1022&DEV_144B&SUBSYS_00000000&REV_00\3&2411E6FE&0&C3;PCI standard host CPU bridge;System;(Standard system devices);OK;PCI standard host CPU bridge
+PCI\VEN_1022&DEV_144D&SUBSYS_00000000&REV_00\3&2411E6FE&0&C5;PCI standard host CPU bridge;System;(Standard system devices);OK;PCI standard host CPU bridge
+PCI\VEN_1022&DEV_1630&SUBSYS_380717AA&REV_00\3&2411E6FE&0&00;PCI standard host CPU bridge;System;(Standard system devices);OK;PCI standard host CPU bridge
+PCI\VEN_1022&DEV_144A&SUBSYS_00000000&REV_00\3&2411E6FE&0&C2;PCI standard host CPU bridge;System;(Standard system devices);OK;PCI standard host CPU bridge
+PCI\VEN_1022&DEV_144F&SUBSYS_00000000&REV_00\3&2411E6FE&0&C7;PCI standard host CPU bridge;System;(Standard system devices);OK;PCI standard host CPU bridge
+PCI\VEN_1022&DEV_790E&SUBSYS_383217AA&REV_51\3&2411E6FE&0&A3;PCI standard ISA bridge;System;(Standard system devices);OK;PCI standard ISA bridge
+ROOT\SYSTEM\0000;Plug and Play Software Device Enumerator;System;(Standard system devices);OK;Plug and Play Software Device Enumerator
+ACPI\PNP0000\4&1BFD6A48&0;Programmable interrupt controller;System;(Standard system devices);Available;Programmable interrupt controller
+ROOT\RDPBUS\0000;Remote Desktop Device Redirector Bus;System;Microsoft;OK;Remote Desktop Device Redirector Bus
+ACPI\PNP0C01\4&1BFD6A48&0;System board;System;(Standard system devices);Available;System board
+ACPI\PNP0B00\4&1BFD6A48&0;System CMOS/real time clock;System;(Standard system devices);OK;System CMOS/real time clock
+ACPI\PNP0800\4&1BFD6A48&0;System speaker;System;(Standard system devices);Available;System speaker
+ACPI\PNP0100\4&1BFD6A48&0;System timer;System;(Standard system devices);Available;System timer
+ROOT\UMBUS\0000;UMBus Root Bus Enumerator;System;Microsoft;OK;UMBus Root Bus Enumerator
+ROOT\VOLMGR\0000;Volume Manager;System;Microsoft;OK;Volume Manager
+ACP\DEVTYPE_0001&DEVREV_0000&VEN_1022&DEV_15E2&SUBSYS_17AA380F&REV_01\5&30884BDF&0&01;ACP HDA Node;Unknown;Unknown;OK;ACP HDA Node
+USB\VID_046D&PID_C09D&LAMPARRAY\7&3131467F&0&2065367E5057_SLOT00;G102 LIGHTSYNC;Unknown;Unknown;OK;G203 LIGHTSYNC
+HTREE\ROOT\0;Unknown device;Unknown;Unknown;OK;Unknown device
+PCI\VEN_1022&DEV_1639&SUBSYS_381017AA&REV_00\4&20C24D55&0&0341;AMD USB 3.10 eXtensible Host Controller - 1.10 (Microsoft);USB;Generic USB xHCI Host Controller;OK;USB xHCI Compliant Host Controller
+PCI\VEN_1022&DEV_1639&SUBSYS_381017AA&REV_00\4&20C24D55&0&0441;AMD USB 3.10 eXtensible Host Controller - 1.10 (Microsoft);USB;Generic USB xHCI Host Controller;OK;USB xHCI Compliant Host Controller
+USB\VID_046D&PID_C09D\2065367E5057;G102 LIGHTSYNC;USB;Logitech;OK;G203 LIGHTSYNC
+USB\VID_1A86&PID_8095\7&2F902005&0&4;Generic USB Hub;USB;(Standard USB HUBs);OK;Generic USB Hub
+USB\VID_1A86&PID_8095\6&277001A1&0&1;Generic USB Hub;USB;(Standard USB HUBs);OK;Generic USB Hub
+USB\VID_13D3&PID_56FF\6&277001A1&0&3;USB Composite Device;USB;(Standard USB Host Controller);OK;USB Composite Device
+USB\VID_1EA7&PID_0002\6&9178148&0&2;USB Composite Device;USB;(Standard USB Host Controller);OK;USB Composite Device
+USB\VID_05E3&PID_0751\8&A057141&0&2;USB Mass Storage Device;USB;Compatible USB storage device;OK;USB Mass Storage Device
+USB\ROOT_HUB30\5&D422234&0&0;USB Root Hub (USB 3.0);USB;(Standard USB HUBs);OK;USB Root Hub (USB 3.0)
+USB\ROOT_HUB30\5&25DB49DE&0&0;USB Root Hub (USB 3.0);USB;(Standard USB HUBs);OK;USB Root Hub (USB 3.0)
+STORAGE\VOLUME\_??_USBSTOR#DISK&VEN_GENERIC&PROD_STORAGE_DEVICE&REV_1404#9&197EA6E9&0#{53F56307-B6BF-11D0-94F2-00A0C91EFB8B};Volume;Volume;Microsoft;OK;Volume
+STORAGE\VOLUME\{9EDF4029-63ED-11EC-8057-806E6F6E6963}#00000025F1150000;Volume;Volume;Microsoft;OK;Volume
+STORAGE\VOLUME\{9EDF4029-63ED-11EC-8057-806E6F6E6963}#0000000000100000;Volume;Volume;Microsoft;OK;Volume
+STORAGE\VOLUME\{9EDF4029-63ED-11EC-8057-806E6F6E6963}#00000025BB200000;Volume;Volume;Microsoft;OK;Volume
+STORAGE\VOLUME\{9EDF4029-63ED-11EC-8057-806E6F6E6963}#0000000007500000;Volume;Volume;Microsoft;OK;Volume
+STORAGE\VOLUME\{9EDF4029-63ED-11EC-8057-806E6F6E6963}#0000000006500000;Volume;Volume;Microsoft;OK;Volume
+STORAGE\VOLUMESNAPSHOT\HARDDISKVOLUMESNAPSHOT2;Generic volume shadow copy;VolumeSnapshot;Microsoft;OK;Generic volume shadow copy
+STORAGE\VOLUMESNAPSHOT\HARDDISKVOLUMESNAPSHOT3;Generic volume shadow copy;VolumeSnapshot;Microsoft;OK;Generic volume shadow copy
+SWD\WPDBUSENUM\_??_USBSTOR#DISK&VEN_GENERIC&PROD_STORAGE_DEVICE&REV_1404#9&197EA6E9&0#{53F56307-B6BF-11D0-94F2-00A0C91EFB8B};E:\;WPD;Generic;OK;STORAGE DEVICE
