@@ -13,6 +13,7 @@ public partial class Form1 : Form
     private readonly ExportService _exportService = new();
 
     private Form1LayoutControls _controls = null!;
+    private AppLanguage _language = AppLanguage.Ukrainian;
 
     private List<DeviceInfo> _currentDevices = new();
     private List<DeviceChange> _currentChanges = new();
@@ -26,7 +27,7 @@ public partial class Form1 : Form
 
         _databaseService.Initialize();
 
-        _controls = Form1LayoutBuilder.Build(this);
+        _controls = Form1LayoutBuilder.Build(this, _language);
 
         ConnectEvents();
 
@@ -34,7 +35,7 @@ public partial class Form1 : Form
         LoadSavedComputers();
         LoadDatabaseInfoForCurrentInventory();
 
-        SetStatus("Програма запущена. Натисніть \"Перевірити DLL\" для перевірки зв'язку з C++ модулем.");
+        SetStatus(T("Програма запущена.", "Application started."));
         UpdateStatistics();
     }
 
@@ -52,6 +53,9 @@ public partial class Form1 : Form
         _controls.DeleteComputerButton.Click += DeleteComputerButton_Click;
         _controls.ClearLogButton.Click += ClearLogButton_Click;
         _controls.ClearDatabaseButton.Click += ClearDatabaseButton_Click;
+        _controls.LanguageButton.Click += LanguageButton_Click;
+        _controls.ThemeButton.Click += ThemeButton_Click;
+        _controls.AboutAuthorButton.Click += AboutAuthorButton_Click;
         _controls.SavedComputersComboBox.SelectedIndexChanged += SavedComputersComboBox_SelectedIndexChanged;
         _controls.SearchTextBox.TextChanged += FilterControls_Changed;
         _controls.CategoryFilterComboBox.SelectedIndexChanged += FilterControls_Changed;
@@ -74,7 +78,7 @@ public partial class Form1 : Form
             string currentInventoryNumber = GetInventoryNumber();
 
             _controls.SavedComputersComboBox.Items.Clear();
-            _controls.SavedComputersComboBox.Items.Add("Не вибрано");
+            _controls.SavedComputersComboBox.Items.Add(AppText.NotSelected(_language));
 
             foreach (var computer in _databaseService.GetAllComputers())
             {
@@ -99,7 +103,7 @@ public partial class Form1 : Form
 
         string? selectedValue = _controls.SavedComputersComboBox.SelectedItem?.ToString();
 
-        if (string.IsNullOrWhiteSpace(selectedValue) || selectedValue == "Не вибрано")
+        if (string.IsNullOrWhiteSpace(selectedValue) || selectedValue == AppText.NotSelected(_language))
         {
             return;
         }
@@ -107,7 +111,60 @@ public partial class Form1 : Form
         _controls.InventoryNumberTextBox.Text = selectedValue;
 
         LoadDatabaseInfoForCurrentInventory();
-        SetStatus($"Вибрано збережений ПК з інвентарним номером {selectedValue}.");
+        SetStatus(T(
+            $"Вибрано збережений ПК з інвентарним номером {selectedValue}.",
+            $"Selected saved PC with inventory number {selectedValue}."
+        ));
+    }
+
+    private void LanguageButton_Click(object? sender, EventArgs e)
+    {
+        _language = _language == AppLanguage.Ukrainian ? AppLanguage.English : AppLanguage.Ukrainian;
+        RebuildInterface(T("Мову інтерфейсу змінено.", "Interface language changed."));
+    }
+
+    private void ThemeButton_Click(object? sender, EventArgs e)
+    {
+        UiTheme.CurrentTheme = UiTheme.CurrentTheme == AppTheme.Light ? AppTheme.Dark : AppTheme.Light;
+        RebuildInterface(T("Тему інтерфейсу змінено.", "Interface theme changed."));
+    }
+
+    private void AboutAuthorButton_Click(object? sender, EventArgs e)
+    {
+        MessageBox.Show(
+            "Теодорович Максим Михайлович",
+            T("Про автора", "About the author"),
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Information
+        );
+    }
+
+    private void RebuildInterface(string statusMessage)
+    {
+        string inventoryNumber = _controls.InventoryNumberTextBox.Text;
+        string searchText = _controls.SearchTextBox.Text;
+        bool saveEnabled = _controls.SaveSnapshotButton.Enabled;
+        bool compareEnabled = _controls.CompareButton.Enabled;
+        bool exportEnabled = _controls.ExportButton.Enabled;
+        bool exportChangesEnabled = _controls.ExportChangesButton.Enabled;
+
+        _controls = Form1LayoutBuilder.Build(this, _language);
+        ConnectEvents();
+
+        _controls.InventoryNumberTextBox.Text = inventoryNumber;
+        _controls.SearchTextBox.Text = searchText;
+        _controls.SaveSnapshotButton.Enabled = saveEnabled;
+        _controls.CompareButton.Enabled = compareEnabled;
+        _controls.ExportButton.Enabled = exportEnabled;
+        _controls.ExportChangesButton.Enabled = exportChangesEnabled;
+
+        LoadSavedComputers();
+        FillCategoryFilter(_currentDevices);
+        ShowDevices(_currentDevices);
+        ShowChanges(_currentChanges);
+        ShowSnapshots(_currentSnapshots);
+        UpdateStatistics();
+        SetStatus(statusMessage);
     }
 
     private void CheckDllButton_Click(object? sender, EventArgs e)
@@ -118,23 +175,23 @@ public partial class Form1 : Form
 
             MessageBox.Show(
                 version,
-                "Перевірка DeviceCore.dll",
+                T("Перевірка DeviceCore.dll", "DeviceCore.dll check"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information
             );
 
-            SetStatus("C++ DLL успішно підключена.");
+            SetStatus(T("C++ DLL успішно підключена.", "C++ DLL connected successfully."));
         }
         catch (Exception ex)
         {
             MessageBox.Show(
                 ex.Message,
-                "Помилка перевірки DLL",
+                T("Помилка перевірки DLL", "DLL check error"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
 
-            SetStatus("Помилка під час перевірки DLL.");
+            SetStatus(T("Помилка під час перевірки DLL.", "Error while checking the DLL."));
         }
     }
 
@@ -150,7 +207,7 @@ public partial class Form1 : Form
                 return;
             }
 
-            SetStatus("Виконується сканування пристроїв ПК...");
+            SetStatus(T("Виконується сканування пристроїв ПК...", "Scanning PC devices..."));
             Cursor = Cursors.WaitCursor;
 
             _currentDevices = _deviceService.GetCurrentDevices();
@@ -165,19 +222,22 @@ public partial class Form1 : Form
 
             AutoCompareIfSnapshotExists(inventoryNumber);
 
-            SetStatus($"Сканування завершено для ПК {inventoryNumber}. Знайдено пристроїв: {_currentDevices.Count}.");
+            SetStatus(T(
+                $"Сканування завершено для ПК {inventoryNumber}. Знайдено пристроїв: {_currentDevices.Count}.",
+                $"Scan completed for PC {inventoryNumber}. Devices found: {_currentDevices.Count}."
+            ));
             UpdateStatistics();
         }
         catch (Exception ex)
         {
             MessageBox.Show(
                 ex.Message,
-                "Помилка сканування",
+                T("Помилка сканування", "Scan error"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
 
-            SetStatus("Помилка під час сканування пристроїв.");
+            SetStatus(T("Помилка під час сканування пристроїв.", "Error while scanning devices."));
         }
         finally
         {
@@ -195,7 +255,7 @@ public partial class Form1 : Form
         }
 
         List<DeviceInfo> previousDevices = _databaseService.GetLatestSnapshotDevices(inventoryNumber);
-        _currentChanges = _comparisonService.CompareDevices(previousDevices, _currentDevices);
+        _currentChanges = _comparisonService.CompareDevices(previousDevices, _currentDevices, _language);
 
         ShowChanges(_currentChanges);
 
@@ -203,7 +263,10 @@ public partial class Form1 : Form
 
         if (_currentChanges.Count > 0)
         {
-            SetStatus($"Автоматичне порівняння виконано. Виявлено змін: {_currentChanges.Count}.");
+            SetStatus(T(
+                $"Автоматичне порівняння виконано. Виявлено змін: {_currentChanges.Count}.",
+                $"Automatic comparison completed. Changes found: {_currentChanges.Count}."
+            ));
         }
     }
 
@@ -222,8 +285,8 @@ public partial class Form1 : Form
             if (_currentDevices.Count == 0)
             {
                 MessageBox.Show(
-                    "Немає даних для збереження. Спочатку виконайте сканування пристроїв.",
-                    "Збереження неможливе",
+                    T("Немає даних для збереження. Спочатку виконайте сканування пристроїв.", "No data to save. Scan devices first."),
+                    T("Збереження неможливе", "Save unavailable"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning
                 );
@@ -234,15 +297,15 @@ public partial class Form1 : Form
             if (_databaseService.HasSnapshot(inventoryNumber))
             {
                 DialogResult confirmResult = MessageBox.Show(
-                    "Для цього інвентарного номера вже існує збережений стан.\nНовий стан буде записаний як наступний знімок конфігурації.\n\nПродовжити?",
-                    "Підтвердження збереження",
+                    T("Для цього інвентарного номера вже існує збережений стан.\nНовий стан буде записаний як наступний знімок конфігурації.\n\nПродовжити?", "A saved state already exists for this inventory number.\nThe new state will be saved as the next configuration snapshot.\n\nContinue?"),
+                    T("Підтвердження збереження", "Save confirmation"),
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question
                 );
 
                 if (confirmResult != DialogResult.Yes)
                 {
-                    SetStatus("Збереження стану скасовано користувачем.");
+                    SetStatus(T("Збереження стану скасовано користувачем.", "State saving was canceled by the user."));
                     return;
                 }
             }
@@ -250,32 +313,35 @@ public partial class Form1 : Form
             int snapshotId = _databaseService.SaveSnapshot(
                 inventoryNumber,
                 _currentDevices,
-                "Стан збережено користувачем"
+                T("Стан збережено користувачем", "State saved by user")
             );
 
             LoadSavedComputers();
             LoadSnapshotsForCurrentInventory();
 
             MessageBox.Show(
-                $"Поточний стан апаратної конфігурації збережено.\nНомер знімка: {snapshotId}",
-                "Стан збережено",
+                T($"Поточний стан апаратної конфігурації збережено.\nНомер знімка: {snapshotId}", $"Current hardware configuration state saved.\nSnapshot number: {snapshotId}"),
+                T("Стан збережено", "State saved"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information
             );
 
-            SetStatus($"Стан ПК {inventoryNumber} збережено в базі даних. Знімок №{snapshotId}.");
+            SetStatus(T(
+                $"Стан ПК {inventoryNumber} збережено в базі даних. Знімок №{snapshotId}.",
+                $"PC {inventoryNumber} state saved to the database. Snapshot #{snapshotId}."
+            ));
             UpdateStatistics();
         }
         catch (Exception ex)
         {
             MessageBox.Show(
                 ex.Message,
-                "Помилка збереження",
+                T("Помилка збереження", "Save error"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
 
-            SetStatus("Помилка під час збереження стану конфігурації.");
+            SetStatus(T("Помилка під час збереження стану конфігурації.", "Error while saving configuration state."));
         }
     }
 
@@ -294,8 +360,8 @@ public partial class Form1 : Form
             if (_currentDevices.Count == 0)
             {
                 MessageBox.Show(
-                    "Немає поточного списку пристроїв. Спочатку виконайте сканування.",
-                    "Порівняння неможливе",
+                    T("Немає поточного списку пристроїв. Спочатку виконайте сканування.", "There is no current device list. Run a scan first."),
+                    T("Порівняння неможливе", "Comparison unavailable"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning
                 );
@@ -306,8 +372,8 @@ public partial class Form1 : Form
             if (!_databaseService.HasSnapshot(inventoryNumber))
             {
                 MessageBox.Show(
-                    "Для цього інвентарного номера ще немає збереженого стану.\nСпочатку натисніть \"Зберегти стан\", а потім після нового сканування виконайте порівняння.",
-                    "Немає попереднього стану",
+                    T("Для цього інвентарного номера ще немає збереженого стану.\nСпочатку натисніть \"Зберегти стан\", а потім після нового сканування виконайте порівняння.", "There is no saved state for this inventory number yet.\nClick \"Save state\" first, then run a new scan and compare."),
+                    T("Немає попереднього стану", "No previous state"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information
                 );
@@ -317,7 +383,7 @@ public partial class Form1 : Form
 
             List<DeviceInfo> previousDevices = _databaseService.GetLatestSnapshotDevices(inventoryNumber);
 
-            _currentChanges = _comparisonService.CompareDevices(previousDevices, _currentDevices);
+            _currentChanges = _comparisonService.CompareDevices(previousDevices, _currentDevices, _language);
 
             ShowChanges(_currentChanges);
 
@@ -326,24 +392,30 @@ public partial class Form1 : Form
                 _databaseService.SaveChanges(inventoryNumber, _currentChanges);
 
                 MessageBox.Show(
-                    $"Порівняння завершено. Виявлено змін: {_currentChanges.Count}.",
-                    "Зміни виявлено",
+                    T($"Порівняння завершено. Виявлено змін: {_currentChanges.Count}.", $"Comparison completed. Changes found: {_currentChanges.Count}."),
+                    T("Зміни виявлено", "Changes found"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information
                 );
 
-                SetStatus($"Порівняння завершено для ПК {inventoryNumber}. Виявлено змін: {_currentChanges.Count}.");
+                SetStatus(T(
+                    $"Порівняння завершено для ПК {inventoryNumber}. Виявлено змін: {_currentChanges.Count}.",
+                    $"Comparison completed for PC {inventoryNumber}. Changes found: {_currentChanges.Count}."
+                ));
             }
             else
             {
                 MessageBox.Show(
-                    "Порівняння завершено. Змін апаратної конфігурації не виявлено.",
-                    "Змін немає",
+                    T("Порівняння завершено. Змін апаратної конфігурації не виявлено.", "Comparison completed. No hardware configuration changes found."),
+                    T("Змін немає", "No changes"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information
                 );
 
-                SetStatus($"Порівняння завершено для ПК {inventoryNumber}. Змін не виявлено.");
+                SetStatus(T(
+                    $"Порівняння завершено для ПК {inventoryNumber}. Змін не виявлено.",
+                    $"Comparison completed for PC {inventoryNumber}. No changes found."
+                ));
             }
 
             LoadDatabaseInfoForCurrentInventory();
@@ -353,12 +425,12 @@ public partial class Form1 : Form
         {
             MessageBox.Show(
                 ex.Message,
-                "Помилка порівняння",
+                T("Помилка порівняння", "Comparison error"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
 
-            SetStatus("Помилка під час порівняння конфігурацій.");
+            SetStatus(T("Помилка під час порівняння конфігурацій.", "Error while comparing configurations."));
         }
     }
 
@@ -390,19 +462,22 @@ public partial class Form1 : Form
 
             _controls.ExportChangesButton.Enabled = _currentChanges.Count > 0;
 
-            SetStatus($"Журнал змін оновлено для ПК {inventoryNumber}. Записів: {_currentChanges.Count}.");
+            SetStatus(T(
+                $"Журнал змін оновлено для ПК {inventoryNumber}. Записів: {_currentChanges.Count}.",
+                $"Change log refreshed for PC {inventoryNumber}. Records: {_currentChanges.Count}."
+            ));
             UpdateStatistics();
         }
         catch (Exception ex)
         {
             MessageBox.Show(
                 ex.Message,
-                "Помилка оновлення журналу",
+                T("Помилка оновлення журналу", "Log refresh error"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
 
-            SetStatus("Помилка під час оновлення журналу змін.");
+            SetStatus(T("Помилка під час оновлення журналу змін.", "Error while refreshing the change log."));
         }
     }
 
@@ -428,7 +503,7 @@ public partial class Form1 : Form
         {
             MessageBox.Show(
                 ex.Message,
-                "Помилка завантаження історії знімків",
+                T("Помилка завантаження історії знімків", "Snapshot history load error"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
@@ -446,8 +521,8 @@ public partial class Form1 : Form
         }
 
         DialogResult result = MessageBox.Show(
-            $"Видалити ПК \"{inventoryNumber}\" з бази?\n\nБудуть видалені всі знімки, всі пристрої зі знімків та весь журнал змін для цього ПК.",
-            "Підтвердження видалення ПК",
+            T($"Видалити ПК \"{inventoryNumber}\" з бази?\n\nБудуть видалені всі знімки, всі пристрої зі знімків та весь журнал змін для цього ПК.", $"Delete PC \"{inventoryNumber}\" from the database?\n\nAll snapshots, all devices from snapshots, and the whole change log for this PC will be deleted."),
+            T("Підтвердження видалення ПК", "PC deletion confirmation"),
             MessageBoxButtons.YesNo,
             MessageBoxIcon.Warning
         );
@@ -469,14 +544,14 @@ public partial class Form1 : Form
 
             LoadSavedComputers();
 
-            SetStatus($"ПК {inventoryNumber} видалено з бази даних.");
+            SetStatus(T($"ПК {inventoryNumber} видалено з бази даних.", $"PC {inventoryNumber} deleted from the database."));
             UpdateStatistics();
         }
         catch (Exception ex)
         {
             MessageBox.Show(
                 ex.Message,
-                "Помилка видалення ПК",
+                T("Помилка видалення ПК", "PC deletion error"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
@@ -494,8 +569,8 @@ public partial class Form1 : Form
         }
 
         DialogResult result = MessageBox.Show(
-            $"Очистити журнал змін для ПК \"{inventoryNumber}\"?",
-            "Підтвердження очищення журналу",
+            T($"Очистити журнал змін для ПК \"{inventoryNumber}\"?", $"Clear the change log for PC \"{inventoryNumber}\"?"),
+            T("Підтвердження очищення журналу", "Log clearing confirmation"),
             MessageBoxButtons.YesNo,
             MessageBoxIcon.Warning
         );
@@ -513,14 +588,14 @@ public partial class Form1 : Form
 
             ShowChanges(_currentChanges);
 
-            SetStatus($"Журнал змін для ПК {inventoryNumber} очищено.");
+            SetStatus(T($"Журнал змін для ПК {inventoryNumber} очищено.", $"Change log for PC {inventoryNumber} cleared."));
             UpdateStatistics();
         }
         catch (Exception ex)
         {
             MessageBox.Show(
                 ex.Message,
-                "Помилка очищення журналу",
+                T("Помилка очищення журналу", "Log clearing error"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
@@ -530,8 +605,8 @@ public partial class Form1 : Form
     private void ClearDatabaseButton_Click(object? sender, EventArgs e)
     {
         DialogResult result = MessageBox.Show(
-            "Очистити всю базу даних?\n\nБудуть видалені всі ПК, усі знімки, усі пристрої зі знімків та всі записи журналу змін.",
-            "Підтвердження очищення бази",
+            T("Очистити всю базу даних?\n\nБудуть видалені всі ПК, усі знімки, усі пристрої зі знімків та всі записи журналу змін.", "Clear the entire database?\n\nAll PCs, snapshots, devices from snapshots, and change log records will be deleted."),
+            T("Підтвердження очищення бази", "Database clearing confirmation"),
             MessageBoxButtons.YesNo,
             MessageBoxIcon.Warning
         );
@@ -553,14 +628,14 @@ public partial class Form1 : Form
 
             LoadSavedComputers();
 
-            SetStatus("Базу даних повністю очищено.");
+            SetStatus(T("Базу даних повністю очищено.", "Database fully cleared."));
             UpdateStatistics();
         }
         catch (Exception ex)
         {
             MessageBox.Show(
                 ex.Message,
-                "Помилка очищення бази",
+                T("Помилка очищення бази", "Database clearing error"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
@@ -572,8 +647,8 @@ public partial class Form1 : Form
         if (_currentDevices.Count == 0)
         {
             MessageBox.Show(
-                "Немає даних для експорту. Спочатку виконайте сканування пристроїв.",
-                "Експорт неможливий",
+                T("Немає даних для експорту. Спочатку виконайте сканування пристроїв.", "No data to export. Scan devices first."),
+                T("Експорт неможливий", "Export unavailable"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning
             );
@@ -585,8 +660,8 @@ public partial class Form1 : Form
 
         using var saveFileDialog = new SaveFileDialog
         {
-            Title = "Зберегти список пристроїв",
-            Filter = "CSV files (*.csv)|*.csv|All files (*.*)|*.*",
+            Title = T("Зберегти список пристроїв", "Save device list"),
+            Filter = T("CSV файли (*.csv)|*.csv|Усі файли (*.*)|*.*", "CSV files (*.csv)|*.csv|All files (*.*)|*.*"),
             FileName = fileName
         };
 
@@ -600,24 +675,27 @@ public partial class Form1 : Form
             _exportService.ExportDevicesToCsv(saveFileDialog.FileName, _currentDevices);
 
             MessageBox.Show(
-                "Список пристроїв успішно експортовано.",
-                "Експорт завершено",
+                T("Список пристроїв успішно експортовано.", "Device list exported successfully."),
+                T("Експорт завершено", "Export completed"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information
             );
 
-            SetStatus($"Експорт списку пристроїв виконано: {saveFileDialog.FileName}");
+            SetStatus(T(
+                $"Експорт списку пристроїв виконано: {saveFileDialog.FileName}",
+                $"Device list export completed: {saveFileDialog.FileName}"
+            ));
         }
         catch (Exception ex)
         {
             MessageBox.Show(
                 ex.Message,
-                "Помилка експорту",
+                T("Помилка експорту", "Export error"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
 
-            SetStatus("Помилка під час експорту CSV.");
+            SetStatus(T("Помилка під час експорту CSV.", "Error while exporting CSV."));
         }
     }
 
@@ -626,8 +704,8 @@ public partial class Form1 : Form
         if (_currentChanges.Count == 0)
         {
             MessageBox.Show(
-                "Немає записів журналу для експорту.",
-                "Експорт неможливий",
+                T("Немає записів журналу для експорту.", "There are no log records to export."),
+                T("Експорт неможливий", "Export unavailable"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning
             );
@@ -639,8 +717,8 @@ public partial class Form1 : Form
 
         using var saveFileDialog = new SaveFileDialog
         {
-            Title = "Зберегти журнал змін",
-            Filter = "CSV files (*.csv)|*.csv|All files (*.*)|*.*",
+            Title = T("Зберегти журнал змін", "Save change log"),
+            Filter = T("CSV файли (*.csv)|*.csv|Усі файли (*.*)|*.*", "CSV files (*.csv)|*.csv|All files (*.*)|*.*"),
             FileName = fileName
         };
 
@@ -654,24 +732,27 @@ public partial class Form1 : Form
             _exportService.ExportChangesToCsv(saveFileDialog.FileName, _currentChanges);
 
             MessageBox.Show(
-                "Журнал змін успішно експортовано.",
-                "Експорт завершено",
+                T("Журнал змін успішно експортовано.", "Change log exported successfully."),
+                T("Експорт завершено", "Export completed"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information
             );
 
-            SetStatus($"Експорт журналу змін виконано: {saveFileDialog.FileName}");
+            SetStatus(T(
+                $"Експорт журналу змін виконано: {saveFileDialog.FileName}",
+                $"Change log export completed: {saveFileDialog.FileName}"
+            ));
         }
         catch (Exception ex)
         {
             MessageBox.Show(
                 ex.Message,
-                "Помилка експорту журналу",
+                T("Помилка експорту журналу", "Change log export error"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
 
-            SetStatus("Помилка під час експорту журналу змін.");
+            SetStatus(T("Помилка під час експорту журналу змін.", "Error while exporting the change log."));
         }
     }
 
@@ -687,7 +768,7 @@ public partial class Form1 : Form
         ShowDevices(_currentDevices);
         UpdateStatistics();
 
-        SetStatus("Фільтри очищено.");
+        SetStatus(T("Фільтри очищено.", "Filters cleared."));
     }
 
     private void OpenDataFolderButton_Click(object? sender, EventArgs e)
@@ -703,13 +784,16 @@ public partial class Form1 : Form
                 UseShellExecute = true
             });
 
-            SetStatus($"Відкрито папку даних: {_databaseService.DatabaseDirectory}");
+            SetStatus(T(
+                $"Відкрито папку даних: {_databaseService.DatabaseDirectory}",
+                $"Data folder opened: {_databaseService.DatabaseDirectory}"
+            ));
         }
         catch (Exception ex)
         {
             MessageBox.Show(
                 ex.Message,
-                "Помилка відкриття папки",
+                T("Помилка відкриття папки", "Folder opening error"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
@@ -729,7 +813,7 @@ public partial class Form1 : Form
         }
 
         string searchText = _controls.SearchTextBox.Text.Trim().ToLowerInvariant();
-        string selectedCategory = _controls.CategoryFilterComboBox.SelectedItem?.ToString() ?? "Усі категорії";
+        string selectedCategory = _controls.CategoryFilterComboBox.SelectedItem?.ToString() ?? AppText.AllCategories(_language);
 
         IEnumerable<DeviceInfo> filtered = _currentDevices;
 
@@ -744,7 +828,7 @@ public partial class Form1 : Form
             );
         }
 
-        if (selectedCategory != "Усі категорії")
+        if (selectedCategory != AppText.AllCategories(_language))
         {
             filtered = filtered.Where(device => device.ClassName == selectedCategory);
         }
@@ -758,12 +842,12 @@ public partial class Form1 : Form
 
     private void FillCategoryFilter(List<DeviceInfo> devices)
     {
-        string previousValue = _controls.CategoryFilterComboBox.SelectedItem?.ToString() ?? "Усі категорії";
+        string previousValue = _controls.CategoryFilterComboBox.SelectedItem?.ToString() ?? AppText.AllCategories(_language);
 
         _controls.CategoryFilterComboBox.SelectedIndexChanged -= FilterControls_Changed;
 
         _controls.CategoryFilterComboBox.Items.Clear();
-        _controls.CategoryFilterComboBox.Items.Add("Усі категорії");
+        _controls.CategoryFilterComboBox.Items.Add(AppText.AllCategories(_language));
 
         foreach (string category in devices
                      .Select(device => device.ClassName)
@@ -819,7 +903,7 @@ public partial class Form1 : Form
         foreach (var change in changes)
         {
             int rowIndex = grid.Rows.Add(
-                TranslateChangeType(change.ChangeType),
+                AppText.ChangeType(_language, change.ChangeType),
                 change.DeviceName,
                 change.DeviceInstanceId,
                 change.OldValue,
@@ -899,18 +983,7 @@ public partial class Form1 : Form
         SetStatistics(total);
 
         _controls.DetailedStatisticsLabel.Text =
-            $"Статистика: пристроїв: {total}; категорій: {categories}; OK: {okCount}; проблемних/неактивних: {notOkCount}; змін у журналі: {changeCount}; знімків: {snapshotCount}; збережених ПК: {savedComputersCount}";
-    }
-
-    private static string TranslateChangeType(string changeType)
-    {
-        return changeType switch
-        {
-            "Added" => "Додано",
-            "Removed" => "Видалено",
-            "Changed" => "Змінено",
-            _ => changeType
-        };
+            AppText.Statistics(_language, total, categories, okCount, notOkCount, changeCount, snapshotCount, savedComputersCount);
     }
 
     private string GetInventoryNumber()
@@ -935,11 +1008,11 @@ public partial class Form1 : Form
         return inventoryNumber;
     }
 
-    private static void ShowInventoryNumberWarning()
+    private void ShowInventoryNumberWarning()
     {
         MessageBox.Show(
-            "Введіть інвентарний номер ПК.",
-            "Потрібен інвентарний номер",
+            T("Введіть інвентарний номер ПК.", "Enter the PC inventory number."),
+            T("Потрібен інвентарний номер", "Inventory number required"),
             MessageBoxButtons.OK,
             MessageBoxIcon.Warning
         );
@@ -952,6 +1025,11 @@ public partial class Form1 : Form
 
     private void SetStatistics(int deviceCount)
     {
-        _controls.StatisticsLabel.Text = $"Пристроїв: {deviceCount}";
+        _controls.StatisticsLabel.Text = AppText.DeviceCount(_language, deviceCount);
+    }
+
+    private string T(string ukrainian, string english)
+    {
+        return AppText.Pick(_language, ukrainian, english);
     }
 }

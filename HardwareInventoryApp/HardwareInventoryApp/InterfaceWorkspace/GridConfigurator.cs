@@ -5,18 +5,18 @@ namespace HardwareInventoryApp.UI;
 
 public static class GridConfigurator
 {
-    public static void ConfigureDeviceGrid(DataGridView grid)
+    public static void ConfigureDeviceGrid(DataGridView grid, AppLanguage language)
     {
         ConfigureBaseGrid(grid);
 
         grid.Columns.Clear();
 
-        grid.Columns.Add("DeviceInstanceId", "Ідентифікатор");
-        grid.Columns.Add("Name", "Назва пристрою");
-        grid.Columns.Add("ClassName", "Клас");
-        grid.Columns.Add("Manufacturer", "Виробник");
-        grid.Columns.Add("Status", "Статус");
-        grid.Columns.Add("Description", "Опис");
+        grid.Columns.Add("DeviceInstanceId", AppText.Pick(language, "Ідентифікатор", "Identifier"));
+        grid.Columns.Add("Name", AppText.Pick(language, "Назва пристрою", "Device name"));
+        grid.Columns.Add("ClassName", AppText.Pick(language, "Клас", "Class"));
+        grid.Columns.Add("Manufacturer", AppText.Pick(language, "Виробник", "Manufacturer"));
+        grid.Columns.Add("Status", AppText.Pick(language, "Статус", "Status"));
+        grid.Columns.Add("Description", AppText.Pick(language, "Опис", "Description"));
 
         grid.Columns["DeviceInstanceId"]!.Width = 260;
         grid.Columns["Name"]!.Width = 300;
@@ -29,18 +29,18 @@ public static class GridConfigurator
         EnableWrap(grid);
     }
 
-    public static void ConfigureChangeGrid(DataGridView grid)
+    public static void ConfigureChangeGrid(DataGridView grid, AppLanguage language)
     {
         ConfigureBaseGrid(grid);
 
         grid.Columns.Clear();
 
-        grid.Columns.Add("ChangeType", "Тип зміни");
-        grid.Columns.Add("DeviceName", "Пристрій");
-        grid.Columns.Add("DeviceInstanceId", "Ідентифікатор");
-        grid.Columns.Add("OldValue", "Було");
-        grid.Columns.Add("NewValue", "Стало");
-        grid.Columns.Add("ChangeTime", "Час");
+        grid.Columns.Add("ChangeType", AppText.Pick(language, "Тип зміни", "Change type"));
+        grid.Columns.Add("DeviceName", AppText.Pick(language, "Пристрій", "Device"));
+        grid.Columns.Add("DeviceInstanceId", AppText.Pick(language, "Ідентифікатор", "Identifier"));
+        grid.Columns.Add("OldValue", AppText.Pick(language, "Було", "Before"));
+        grid.Columns.Add("NewValue", AppText.Pick(language, "Стало", "After"));
+        grid.Columns.Add("ChangeTime", AppText.Pick(language, "Час", "Time"));
 
         grid.Columns["ChangeType"]!.Width = 140;
         grid.Columns["DeviceName"]!.Width = 280;
@@ -52,16 +52,16 @@ public static class GridConfigurator
         EnableWrap(grid);
     }
 
-    public static void ConfigureSnapshotGrid(DataGridView grid)
+    public static void ConfigureSnapshotGrid(DataGridView grid, AppLanguage language)
     {
         ConfigureBaseGrid(grid);
 
         grid.Columns.Clear();
 
-        grid.Columns.Add("SnapshotId", "№ знімка");
-        grid.Columns.Add("ScanTime", "Дата та час");
-        grid.Columns.Add("DeviceCount", "Кількість пристроїв");
-        grid.Columns.Add("Comment", "Коментар");
+        grid.Columns.Add("SnapshotId", AppText.Pick(language, "№ знімка", "Snapshot #"));
+        grid.Columns.Add("ScanTime", AppText.Pick(language, "Дата та час", "Date and time"));
+        grid.Columns.Add("DeviceCount", AppText.Pick(language, "Кількість пристроїв", "Device count"));
+        grid.Columns.Add("Comment", AppText.Pick(language, "Коментар", "Comment"));
 
         grid.Columns["SnapshotId"]!.Width = 130;
         grid.Columns["ScanTime"]!.Width = 210;
@@ -95,7 +95,7 @@ public static class GridConfigurator
         grid.BackgroundColor = UiTheme.CardBackground;
         grid.BorderStyle = BorderStyle.None;
         grid.Font = UiTheme.RegularFont;
-        grid.GridColor = Color.FromArgb(226, 232, 240);
+        grid.GridColor = UiTheme.BorderColor;
         grid.EnableHeadersVisualStyles = false;
 
         grid.ColumnHeadersHeight = 42;
@@ -112,7 +112,7 @@ public static class GridConfigurator
         grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(10, 0, 6, 0);
         grid.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
 
-        grid.DefaultCellStyle.BackColor = Color.White;
+        grid.DefaultCellStyle.BackColor = UiTheme.CardBackground;
         grid.DefaultCellStyle.ForeColor = UiTheme.TextColor;
         grid.DefaultCellStyle.SelectionBackColor = UiTheme.GridSelectionBackground;
         grid.DefaultCellStyle.SelectionForeColor = UiTheme.GridSelectionText;
@@ -120,7 +120,9 @@ public static class GridConfigurator
         grid.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
         grid.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
 
-        grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
+        grid.AlternatingRowsDefaultCellStyle.BackColor = UiTheme.CurrentTheme == AppTheme.Dark
+            ? Color.FromArgb(15, 23, 42)
+            : Color.FromArgb(248, 250, 252);
         grid.AlternatingRowsDefaultCellStyle.ForeColor = UiTheme.TextColor;
         grid.AlternatingRowsDefaultCellStyle.SelectionBackColor = UiTheme.GridSelectionBackground;
         grid.AlternatingRowsDefaultCellStyle.SelectionForeColor = UiTheme.GridSelectionText;

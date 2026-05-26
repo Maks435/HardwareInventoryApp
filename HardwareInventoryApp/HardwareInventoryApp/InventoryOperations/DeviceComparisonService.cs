@@ -1,10 +1,14 @@
-﻿using HardwareInventoryApp.Models;
+using HardwareInventoryApp.Models;
+using HardwareInventoryApp.UI;
 
 namespace HardwareInventoryApp.Services;
 
 public class DeviceComparisonService
 {
-    public List<DeviceChange> CompareDevices(List<DeviceInfo> oldDevices, List<DeviceInfo> newDevices)
+    public List<DeviceChange> CompareDevices(
+        List<DeviceInfo> oldDevices,
+        List<DeviceInfo> newDevices,
+        AppLanguage language = AppLanguage.Ukrainian)
     {
         var changes = new List<DeviceChange>();
 
@@ -28,7 +32,7 @@ public class DeviceComparisonService
                     DeviceInstanceId = newDevice.DeviceInstanceId,
                     DeviceName = newDevice.Name,
                     OldValue = "-",
-                    NewValue = "Пристрій додано",
+                    NewValue = AppText.Pick(language, "Пристрій додано", "Device added"),
                     ChangeTime = DateTime.Now
                 });
             }
@@ -43,7 +47,7 @@ public class DeviceComparisonService
                     ChangeType = "Removed",
                     DeviceInstanceId = oldDevice.DeviceInstanceId,
                     DeviceName = oldDevice.Name,
-                    OldValue = "Пристрій був у попередньому стані",
+                    OldValue = AppText.Pick(language, "Пристрій був у попередньому стані", "Device existed in previous state"),
                     NewValue = "-",
                     ChangeTime = DateTime.Now
                 });
@@ -57,7 +61,7 @@ public class DeviceComparisonService
                 continue;
             }
 
-            var changedFields = GetChangedFields(oldDevice, newDevice);
+            var changedFields = GetChangedFields(oldDevice, newDevice, language);
 
             if (changedFields.Count > 0)
             {
@@ -79,15 +83,15 @@ public class DeviceComparisonService
             .ToList();
     }
 
-    private static List<ChangedField> GetChangedFields(DeviceInfo oldDevice, DeviceInfo newDevice)
+    private static List<ChangedField> GetChangedFields(DeviceInfo oldDevice, DeviceInfo newDevice, AppLanguage language)
     {
         var fields = new List<ChangedField>();
 
-        AddIfChanged(fields, "Назва", oldDevice.Name, newDevice.Name);
-        AddIfChanged(fields, "Клас", oldDevice.ClassName, newDevice.ClassName);
-        AddIfChanged(fields, "Виробник", oldDevice.Manufacturer, newDevice.Manufacturer);
-        AddIfChanged(fields, "Статус", oldDevice.Status, newDevice.Status);
-        AddIfChanged(fields, "Опис", oldDevice.Description, newDevice.Description);
+        AddIfChanged(fields, AppText.Pick(language, "Назва", "Name"), oldDevice.Name, newDevice.Name);
+        AddIfChanged(fields, AppText.Pick(language, "Клас", "Class"), oldDevice.ClassName, newDevice.ClassName);
+        AddIfChanged(fields, AppText.Pick(language, "Виробник", "Manufacturer"), oldDevice.Manufacturer, newDevice.Manufacturer);
+        AddIfChanged(fields, AppText.Pick(language, "Статус", "Status"), oldDevice.Status, newDevice.Status);
+        AddIfChanged(fields, AppText.Pick(language, "Опис", "Description"), oldDevice.Description, newDevice.Description);
 
         return fields;
     }

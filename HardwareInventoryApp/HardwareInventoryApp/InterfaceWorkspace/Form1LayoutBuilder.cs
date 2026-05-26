@@ -20,6 +20,9 @@ public class Form1LayoutControls
     public Button DeleteComputerButton { get; init; } = null!;
     public Button ClearLogButton { get; init; } = null!;
     public Button ClearDatabaseButton { get; init; } = null!;
+    public Button LanguageButton { get; init; } = null!;
+    public Button ThemeButton { get; init; } = null!;
+    public Button AboutAuthorButton { get; init; } = null!;
 
     public ComboBox CategoryFilterComboBox { get; init; } = null!;
     public TextBox SearchTextBox { get; init; } = null!;
@@ -35,9 +38,9 @@ public class Form1LayoutControls
 
 public static class Form1LayoutBuilder
 {
-    public static Form1LayoutControls Build(Form form)
+    public static Form1LayoutControls Build(Form form, AppLanguage language)
     {
-        form.Text = "Hardware Inventory Monitor";
+        form.Text = AppText.Pick(language, "Монітор апаратної конфігурації", "Hardware Inventory Monitor");
         form.MinimumSize = new Size(1280, 820);
         form.StartPosition = FormStartPosition.CenterScreen;
         form.Font = UiTheme.RegularFont;
@@ -52,15 +55,15 @@ public static class Form1LayoutBuilder
             BackColor = UiTheme.WindowBackground
         };
 
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 82));
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 96));
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 300));
         root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 38));
 
-        var headerPanel = BuildHeaderPanel();
-        var controlPanel = BuildControlPanel();
-        var tabControl = BuildTabControl();
-        var statusPanel = BuildStatusPanel();
+        var headerPanel = BuildHeaderPanel(language);
+        var controlPanel = BuildControlPanel(language);
+        var tabControl = BuildTabControl(language);
+        var statusPanel = BuildStatusPanel(language);
 
         root.Controls.Add(headerPanel.Panel, 0, 0);
         root.Controls.Add(controlPanel.Panel, 0, 1);
@@ -87,6 +90,9 @@ public static class Form1LayoutBuilder
             DeleteComputerButton = controlPanel.DeleteComputerButton,
             ClearLogButton = controlPanel.ClearLogButton,
             ClearDatabaseButton = controlPanel.ClearDatabaseButton,
+            LanguageButton = headerPanel.LanguageButton,
+            ThemeButton = headerPanel.ThemeButton,
+            AboutAuthorButton = headerPanel.AboutAuthorButton,
 
             CategoryFilterComboBox = controlPanel.CategoryFilterComboBox,
             SearchTextBox = controlPanel.SearchTextBox,
@@ -101,21 +107,37 @@ public static class Form1LayoutBuilder
         };
     }
 
-    private static HeaderPanelResult BuildHeaderPanel()
+    private static HeaderPanelResult BuildHeaderPanel(AppLanguage language)
     {
         var panel = new Panel
         {
             Dock = DockStyle.Fill,
             BackColor = UiTheme.HeaderBackground,
-            Padding = new Padding(18, 10, 18, 10),
+            Padding = new Padding(20, 12, 20, 12),
             Margin = new Padding(0, 0, 0, 10)
+        };
+
+        var layout = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 2,
+            RowCount = 1,
+            BackColor = UiTheme.HeaderBackground
+        };
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 390));
+
+        var titleArea = new Panel
+        {
+            Dock = DockStyle.Fill,
+            BackColor = UiTheme.HeaderBackground
         };
 
         var titleLabel = new Label
         {
-            Text = "Інвентаризація апаратної конфігурації ПК",
+            Text = AppText.Pick(language, "Інвентаризація апаратної конфігурації ПК", "PC Hardware Configuration Inventory"),
             Dock = DockStyle.Top,
-            Height = 32,
+            Height = 34,
             Font = UiTheme.TitleFont,
             ForeColor = UiTheme.HeaderText,
             TextAlign = ContentAlignment.MiddleLeft
@@ -123,21 +145,46 @@ public static class Form1LayoutBuilder
 
         var subtitleLabel = new Label
         {
-            Text = "Отримання списку пристроїв, облік за інвентарним номером та контроль змін конфігурації",
+            Text = AppText.Pick(language, "Отримання списку пристроїв, облік за інвентарним номером та контроль змін конфігурації", "Device list scanning, inventory tracking, and configuration change control"),
             Dock = DockStyle.Top,
-            Height = 24,
-            Font = UiTheme.SmallFont,
-            ForeColor = Color.FromArgb(219, 234, 254),
+            Height = 30,
+            Font = UiTheme.RegularFont,
+            ForeColor = Color.FromArgb(226, 239, 255),
             TextAlign = ContentAlignment.MiddleLeft
         };
 
-        panel.Controls.Add(subtitleLabel);
-        panel.Controls.Add(titleLabel);
+        var headerActions = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            FlowDirection = FlowDirection.RightToLeft,
+            WrapContents = false,
+            BackColor = UiTheme.HeaderBackground,
+            Padding = new Padding(0, 9, 0, 0)
+        };
 
-        return new HeaderPanelResult(panel);
+        var languageButton = CreateHeaderButton(language == AppLanguage.Ukrainian ? "EN" : "UA", 56);
+        var themeButton = CreateHeaderButton(
+            UiTheme.CurrentTheme == AppTheme.Dark
+                ? AppText.Pick(language, "Світла", "Light")
+                : AppText.Pick(language, "Темна", "Dark"),
+            92);
+        var aboutAuthorButton = CreateHeaderButton(AppText.Pick(language, "Про автора", "About"), 112);
+
+        headerActions.Controls.Add(languageButton);
+        headerActions.Controls.Add(themeButton);
+        headerActions.Controls.Add(aboutAuthorButton);
+
+        titleArea.Controls.Add(subtitleLabel);
+        titleArea.Controls.Add(titleLabel);
+
+        layout.Controls.Add(titleArea, 0, 0);
+        layout.Controls.Add(headerActions, 1, 0);
+        panel.Controls.Add(layout);
+
+        return new HeaderPanelResult(panel, languageButton, themeButton, aboutAuthorButton);
     }
 
-    private static ControlPanelResult BuildControlPanel()
+    private static ControlPanelResult BuildControlPanel(AppLanguage language)
     {
         var outerPanel = new Panel
         {
@@ -175,17 +222,17 @@ public static class Form1LayoutBuilder
         firstRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 300));
         firstRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 145));
 
-        var inventoryLabel = UiTheme.CreateCaptionLabel("Інвентарний номер:");
+        var inventoryLabel = UiTheme.CreateCaptionLabel(AppText.Pick(language, "Інвентарний номер:", "Inventory number:"));
 
         var inventoryTextBox = new TextBox
         {
             Dock = DockStyle.Fill,
-            PlaceholderText = "Наприклад: PC-001",
+            PlaceholderText = AppText.Pick(language, "Наприклад: PC-001", "Example: PC-001"),
             Margin = new Padding(0, 6, 12, 6)
         };
         UiTheme.ApplyTextBoxStyle(inventoryTextBox);
 
-        var savedComputersLabel = UiTheme.CreateCaptionLabel("Збережені ПК:");
+        var savedComputersLabel = UiTheme.CreateCaptionLabel(AppText.Pick(language, "Збережені ПК:", "Saved PCs:"));
 
         var savedComputersComboBox = new ComboBox
         {
@@ -197,11 +244,11 @@ public static class Form1LayoutBuilder
         };
         UiTheme.ApplyComboBoxStyle(savedComputersComboBox);
 
-        var scanButton = CreatePrimaryButton("Сканувати", 135);
+        var scanButton = CreatePrimaryButton(AppText.Pick(language, "Сканувати", "Scan"), 135);
 
         // Службова кнопка перевірки DLL більше не додається на форму.
         // Об'єкт залишено, щоб не змінювати Form1.cs і не ламати прив'язку події.
-        var checkDllButton = CreateSecondaryButton("Перевірити DLL", 150);
+        var checkDllButton = CreateSecondaryButton(AppText.Pick(language, "Перевірити DLL", "Check DLL"), 150);
         checkDllButton.Visible = false;
         checkDllButton.Enabled = false;
 
@@ -226,17 +273,17 @@ public static class Form1LayoutBuilder
         secondRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 170));
         secondRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 180));
 
-        var searchLabel = UiTheme.CreateCaptionLabel("Пошук:");
+        var searchLabel = UiTheme.CreateCaptionLabel(AppText.Pick(language, "Пошук:", "Search:"));
 
         var searchTextBox = new TextBox
         {
             Dock = DockStyle.Fill,
-            PlaceholderText = "Введіть частину назви, опису або ідентифікатора пристрою",
+            PlaceholderText = AppText.Pick(language, "Введіть частину назви, опису або ідентифікатора пристрою", "Enter part of a device name, description, or identifier"),
             Margin = new Padding(0, 6, 12, 6)
         };
         UiTheme.ApplyTextBoxStyle(searchTextBox);
 
-        var categoryLabel = UiTheme.CreateCaptionLabel("Категорія:");
+        var categoryLabel = UiTheme.CreateCaptionLabel(AppText.Pick(language, "Категорія:", "Category:"));
 
         var categoryComboBox = new ComboBox
         {
@@ -248,11 +295,11 @@ public static class Form1LayoutBuilder
         };
         UiTheme.ApplyComboBoxStyle(categoryComboBox);
 
-        categoryComboBox.Items.Add("Усі категорії");
+        categoryComboBox.Items.Add(AppText.AllCategories(language));
         categoryComboBox.SelectedIndex = 0;
 
-        var clearFiltersButton = CreateSecondaryButton("Очистити фільтри", 160);
-        var refreshLogButton = CreateSecondaryButton("Оновити журнал", 170);
+        var clearFiltersButton = CreateSecondaryButton(AppText.Pick(language, "Очистити фільтри", "Clear filters"), 160);
+        var refreshLogButton = CreateSecondaryButton(AppText.Pick(language, "Оновити журнал", "Refresh log"), 170);
 
         secondRow.Controls.Add(searchLabel, 0, 0);
         secondRow.Controls.Add(searchTextBox, 1, 0);
@@ -270,11 +317,11 @@ public static class Form1LayoutBuilder
             Padding = new Padding(0, 6, 0, 6)
         };
 
-        var openDataFolderButton = CreateSecondaryButton("Відкрити папку даних", 190);
-        var exportChangesButton = CreateSecondaryButton("Експорт журналу", 170);
-        var exportButton = CreateSecondaryButton("Експорт пристроїв", 175);
-        var compareButton = CreateSecondaryButton("Порівняти", 145);
-        var saveSnapshotButton = CreateSecondaryButton("Зберегти стан", 170);
+        var openDataFolderButton = CreateSecondaryButton(AppText.Pick(language, "Відкрити папку даних", "Open data folder"), 190);
+        var exportChangesButton = CreateSecondaryButton(AppText.Pick(language, "Експорт журналу", "Export log"), 170);
+        var exportButton = CreateSecondaryButton(AppText.Pick(language, "Експорт пристроїв", "Export devices"), 175);
+        var compareButton = CreateSecondaryButton(AppText.Pick(language, "Порівняти", "Compare"), 145);
+        var saveSnapshotButton = CreateSecondaryButton(AppText.Pick(language, "Зберегти стан", "Save state"), 170);
 
         saveSnapshotButton.Enabled = false;
         compareButton.Enabled = false;
@@ -296,9 +343,9 @@ public static class Form1LayoutBuilder
             Padding = new Padding(0, 6, 0, 6)
         };
 
-        var clearDatabaseButton = CreateSecondaryButton("Очистити всю базу", 180);
-        var clearLogButton = CreateSecondaryButton("Очистити журнал ПК", 185);
-        var deleteComputerButton = CreateSecondaryButton("Видалити ПК з бази", 190);
+        var clearDatabaseButton = CreateSecondaryButton(AppText.Pick(language, "Очистити всю базу", "Clear database"), 180);
+        var clearLogButton = CreateSecondaryButton(AppText.Pick(language, "Очистити журнал ПК", "Clear PC log"), 185);
+        var deleteComputerButton = CreateSecondaryButton(AppText.Pick(language, "Видалити ПК з бази", "Delete PC"), 190);
 
         managementRow.Controls.Add(clearDatabaseButton);
         managementRow.Controls.Add(clearLogButton);
@@ -311,7 +358,7 @@ public static class Form1LayoutBuilder
             ForeColor = UiTheme.MutedTextColor,
             TextAlign = ContentAlignment.MiddleLeft,
             Padding = new Padding(0, 8, 0, 0),
-            Text = "Статистика: пристроїв: 0; категорій: 0; OK: 0; проблемних/неактивних: 0; змін: 0; знімків: 0"
+            Text = AppText.Statistics(language, 0, 0, 0, 0, 0, 0, 0)
         };
 
         mainLayout.Controls.Add(firstRow, 0, 0);
@@ -346,7 +393,7 @@ public static class Form1LayoutBuilder
 
     private static Button CreatePrimaryButton(string text, int width = 145)
     {
-        var button = new Button
+        var button = new ThemedButton
         {
             Text = text,
             Width = width,
@@ -360,7 +407,7 @@ public static class Form1LayoutBuilder
 
     private static Button CreateSecondaryButton(string text, int width = 145)
     {
-        var button = new Button
+        var button = new ThemedButton
         {
             Text = text,
             Width = width,
@@ -372,7 +419,14 @@ public static class Form1LayoutBuilder
         return button;
     }
 
-    private static TabControlResult BuildTabControl()
+    private static Button CreateHeaderButton(string text, int width)
+    {
+        var button = CreateSecondaryButton(text, width);
+        button.Margin = new Padding(6, 0, 0, 0);
+        return button;
+    }
+
+    private static TabControlResult BuildTabControl(AppLanguage language)
     {
         var container = new Panel
         {
@@ -385,22 +439,28 @@ public static class Form1LayoutBuilder
         var tabControl = new TabControl
         {
             Dock = DockStyle.Fill,
-            Font = UiTheme.RegularFont
+            Font = UiTheme.RegularFont,
+            DrawMode = UiTheme.CurrentTheme == AppTheme.Dark ? TabDrawMode.OwnerDrawFixed : TabDrawMode.Normal
         };
 
-        var devicesTab = new TabPage("Поточні пристрої")
+        if (UiTheme.CurrentTheme == AppTheme.Dark)
+        {
+            tabControl.DrawItem += DrawDarkTab;
+        }
+
+        var devicesTab = new TabPage(AppText.Pick(language, "Поточні пристрої", "Current devices"))
         {
             BackColor = UiTheme.CardBackground,
             Padding = new Padding(8)
         };
 
-        var changesTab = new TabPage("Журнал змін")
+        var changesTab = new TabPage(AppText.Pick(language, "Журнал змін", "Change log"))
         {
             BackColor = UiTheme.CardBackground,
             Padding = new Padding(8)
         };
 
-        var snapshotsTab = new TabPage("Історія знімків")
+        var snapshotsTab = new TabPage(AppText.Pick(language, "Історія знімків", "Snapshot history"))
         {
             BackColor = UiTheme.CardBackground,
             Padding = new Padding(8)
@@ -421,9 +481,9 @@ public static class Form1LayoutBuilder
             Dock = DockStyle.Fill
         };
 
-        GridConfigurator.ConfigureDeviceGrid(devicesGrid);
-        GridConfigurator.ConfigureChangeGrid(changesGrid);
-        GridConfigurator.ConfigureSnapshotGrid(snapshotsGrid);
+        GridConfigurator.ConfigureDeviceGrid(devicesGrid, language);
+        GridConfigurator.ConfigureChangeGrid(changesGrid, language);
+        GridConfigurator.ConfigureSnapshotGrid(snapshotsGrid, language);
 
         devicesTab.Controls.Add(devicesGrid);
         changesTab.Controls.Add(changesGrid);
@@ -438,7 +498,7 @@ public static class Form1LayoutBuilder
         return new TabControlResult(container, tabControl, devicesGrid, changesGrid, snapshotsGrid);
     }
 
-    private static StatusPanelResult BuildStatusPanel()
+    private static StatusPanelResult BuildStatusPanel(AppLanguage language)
     {
         var panel = new TableLayoutPanel
         {
@@ -453,7 +513,7 @@ public static class Form1LayoutBuilder
 
         var statusLabel = new Label
         {
-            Text = "Готово до роботи",
+            Text = AppText.Pick(language, "Готово до роботи", "Ready"),
             Dock = DockStyle.Fill,
             Font = UiTheme.SmallFont,
             ForeColor = UiTheme.MutedTextColor,
@@ -462,7 +522,7 @@ public static class Form1LayoutBuilder
 
         var statisticsLabel = new Label
         {
-            Text = "Пристроїв: 0",
+            Text = AppText.DeviceCount(language, 0),
             Dock = DockStyle.Fill,
             Font = UiTheme.HeaderFont,
             ForeColor = UiTheme.TextColor,
@@ -475,7 +535,41 @@ public static class Form1LayoutBuilder
         return new StatusPanelResult(panel, statusLabel, statisticsLabel);
     }
 
-    private sealed record HeaderPanelResult(Panel Panel);
+    private static void DrawDarkTab(object? sender, DrawItemEventArgs e)
+    {
+        if (sender is not TabControl tabControl)
+        {
+            return;
+        }
+
+        bool selected = e.Index == tabControl.SelectedIndex;
+        Rectangle bounds = tabControl.GetTabRect(e.Index);
+        Color backColor = selected ? UiTheme.CardBackground : UiTheme.WindowBackground;
+
+        using var backgroundBrush = new SolidBrush(backColor);
+        using var textBrush = new SolidBrush(Color.White);
+        using var borderPen = new Pen(UiTheme.BorderColor);
+
+        e.Graphics.FillRectangle(backgroundBrush, bounds);
+        e.Graphics.DrawRectangle(borderPen, bounds);
+
+        string text = tabControl.TabPages[e.Index].Text;
+        TextRenderer.DrawText(
+            e.Graphics,
+            text,
+            tabControl.Font,
+            bounds,
+            Color.White,
+            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis
+        );
+    }
+
+    private sealed record HeaderPanelResult(
+        Panel Panel,
+        Button LanguageButton,
+        Button ThemeButton,
+        Button AboutAuthorButton
+    );
 
     private sealed record ControlPanelResult(
         Panel Panel,
